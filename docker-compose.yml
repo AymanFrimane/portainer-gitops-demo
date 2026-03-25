@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  web:
+    image: nginxdemos/hello:${APP_VERSION:-latest}
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      - ENVIRONMENT=${DEPLOY_ENV:-development}
+    labels:
+      - "app.version=${APP_VERSION:-latest}"
+      - "app.environment=${DEPLOY_ENV:-development}"
+
+  whoami:
+    image: traefik/whoami:${WHOAMI_VERSION:-latest}
+    restart: unless-stopped
+    ports:
+      - "${WHOAMI_PORT:-8081}:80"
+    environment:
+      - WHOAMI_NAME=${DEPLOY_ENV:-dev}-instance
